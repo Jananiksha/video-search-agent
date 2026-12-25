@@ -1,6 +1,5 @@
 # video-search-agent
 
-# Video Search Agent
 
 An agent that answers questions about video by querying a database of object tracks. The agent never sees pixels, so its answers are only as good as the tracks. This project measures that dependence.
 
