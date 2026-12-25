@@ -5,9 +5,9 @@ import cv2
 from ultralytics import YOLO
 
 
-def run(seq_dir: Path, tracker: str, out_file: Path) -> None:
+def run(seq_dir: Path, tracker: str, out_file: Path, model_name: str, imgsz: int) -> None:
     # fresh model per sequence so the tracker state starts clean
-    model = YOLO("yolov8n.pt")
+    model = YOLO(model_name)
     frames = sorted((seq_dir / "img1").glob("*.jpg"))
     out_file.parent.mkdir(parents=True, exist_ok=True)
 
@@ -20,6 +20,7 @@ def run(seq_dir: Path, tracker: str, out_file: Path) -> None:
                 tracker=f"{tracker}.yaml",
                 classes=[0],      # MOT17 annotates pedestrians only
                 conf=0.1,
+                imgsz=imgsz,
                 verbose=False,
             )[0]
             if res.boxes.id is None:
@@ -37,7 +38,9 @@ if __name__ == "__main__":
     ap.add_argument("--seq", required=True, type=Path)
     ap.add_argument("--tracker", choices=["bytetrack", "botsort"], required=True)
     ap.add_argument("--out", default=Path("outputs"), type=Path)
+    ap.add_argument("--model", default="yolov8n.pt")
+    ap.add_argument("--imgsz", type=int, default=640)
     a = ap.parse_args()
     out = a.out / a.tracker / f"{a.seq.name}.txt"
-    run(a.seq, a.tracker, out)
+    run(a.seq, a.tracker, out, a.model, a.imgsz)
     print("wrote", out)
