@@ -1,0 +1,8 @@
+.venv
+.git
+outputs*
+MOT17
+previews
+*.pt
+db/*
+!db/pred.sqlite

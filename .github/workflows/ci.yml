@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-app.txt pytest
+      - run: python -m pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t video-search-agent .
+      - run: |
+          docker run -d --name api -p 8000:8000 video-search-agent
+          sleep 5
+          curl --fail http://localhost:8000/health
+          curl --fail http://localhost:8000/videos
