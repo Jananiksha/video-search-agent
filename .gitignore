@@ -221,5 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-db/
+db/*
+!db/pred.sqlite
 previews/
+
+outputs*/
+MOT17/
+data/
+*.pt
+*.onnx
+*.mp4
+*.zip
+.pytest_cache/
