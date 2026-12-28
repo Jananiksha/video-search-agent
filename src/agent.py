@@ -77,8 +77,8 @@ def system_prompt(db):
         "several exist, ask which one.\nVideos:\n" + "\n".join(lines))
 
 
-def ask(question, db="db/pred.sqlite", model=DEFAULT_MODEL, max_steps=6):
-    client = Groq()
+def ask(question, db="db/pred.sqlite", model=DEFAULT_MODEL, max_steps=6, api_key=None):
+    client = Groq(api_key=api_key) if api_key else Groq()
     messages = [{"role": "system", "content": system_prompt(db)},
                 {"role": "user", "content": question}]
     trace = []

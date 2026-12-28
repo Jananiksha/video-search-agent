@@ -1,5 +1,6 @@
 """Evaluation: ask the agent questions whose true answers come from the ground-truth tracks.
-Each wrong answer is classified as a tracker error or an agent error."""
+Each wrong answer is classified as a tracker error or an agent error.
+API failures are recorded separately and never counted as wrong answers."""
 import argparse
 import json
 import re
@@ -81,11 +82,13 @@ def close(a, b):
 
 def run(question, model):
     err = ""
-    for _ in range(4):
+    for _ in range(3):
         try:
             return agent.ask(question + SUFFIX, db=PRED, model=model)
-        except Exception as e:  # rate limits etc.
+        except Exception as e:
             err = str(e)
+            if "per day" in err:  # daily quota used up: retrying is pointless
+                break
             time.sleep(10)
     return {"answer": f"ERROR: {err}", "calls": []}
 
@@ -99,9 +102,29 @@ def main():
     if a.limit:
         qs = qs[::max(1, len(qs) // a.limit)][:a.limit]
 
+    Path("results").mkdir(exist_ok=True)
+    path = Path("results") / f"eval_{a.model.replace('/', '_')}.json"
+    done = {}  # questions that already have a valid answer from an earlier run
+    if path.exists():
+        for r in json.loads(path.read_text()):
+            if r["verdict"] != "api_error" and not str(r.get("answer", "")).startswith("ERROR:"):
+                done[r["q"]] = r
+
     rows = []
     for i, item in enumerate(qs, 1):
+        if item["q"] in done:
+            r = done[item["q"]]
+            rows.append(r)
+            print(f"{i:>2}/{len(qs)} {r['verdict']:<14} (kept from earlier run) | {item['q']}")
+            continue
         out = run(item["q"], a.model)
+        if out["answer"].startswith("ERROR:"):
+            rows.append({**item, "got": None, "verdict": "api_error", "calls": [], "answer": out["answer"]})
+            print(f"{i:>2}/{len(qs)} api_error      | {item['q']}")
+            if "per day" in out["answer"]:
+                print("\nDaily request limit reached. Stopping; re-run later and finished questions are kept.")
+                break
+            continue
         got = parse(out["answer"])
         if item["kind"] == "refuse":
             verdict = "correct" if got is None else "wrong_refusal"
@@ -115,22 +138,21 @@ def main():
         print(f"{i:>2}/{len(qs)} {verdict:<14} got={got} gt={item['gt']} pred={item['pred']} | {item['q']}")
         time.sleep(1)
 
-    num = [r for r in rows if r["kind"] != "refuse"]
-    ref = [r for r in rows if r["kind"] == "refuse"]
+    path.write_text(json.dumps(rows, indent=2))
+    valid = [r for r in rows if r["verdict"] != "api_error"]
+    num = [r for r in valid if r["kind"] != "refuse"]
+    ref = [r for r in valid if r["kind"] == "refuse"]
     n = max(1, len(num))
     cnt = lambda v: sum(r["verdict"] == v for r in num)
     ceiling = sum(close(r["pred"], r["gt"]) for r in num)
     print(f"\nmodel: {a.model}")
-    print(f"answerable questions: {len(num)}")
+    print(f"questions without a valid answer (API errors or not run): {len(qs) - len(valid)}")
+    print(f"answerable questions scored: {len(num)}")
     print(f"  correct:        {cnt('correct'):>3}  ({100 * cnt('correct') / n:.0f}%)")
     print(f"  tracker errors: {cnt('tracker_error'):>3}")
     print(f"  agent errors:   {cnt('agent_error'):>3}")
     print(f"  ceiling (perfect agent on these tracks): {ceiling}  ({100 * ceiling / n:.0f}%)")
-    print(f"unanswerable questions correctly refused: {sum(r['verdict'] == 'correct' for r in ref)}/{len(ref)}")
-
-    Path("results").mkdir(exist_ok=True)
-    path = Path("results") / f"eval_{a.model.replace('/', '_')}.json"
-    path.write_text(json.dumps(rows, indent=2))
+    print(f"unanswerable questions scored: {len(ref)}, correctly refused: {sum(r['verdict'] == 'correct' for r in ref)}")
     print("saved", path)
 
 
