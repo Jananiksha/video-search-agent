@@ -1,0 +1,1001 @@
+[
+  {
+    "q": "How many people appear in MOT17-05-FRCNN?",
+    "kind": "count",
+    "gt": 71,
+    "pred": 43,
+    "got": 43.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 43
+      }
+    ],
+    "answer": "The tracker indicates that 43 distinct people appear in the video.\n\nRESULT: 43"
+  },
+  {
+    "q": "How many people are in MOT17-05-FRCNN between 0 and 10 seconds?",
+    "kind": "count",
+    "gt": 16,
+    "pred": 10,
+    "got": 10.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 10,
+          "t_start": 0,
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 10
+      }
+    ],
+    "answer": "The tracker estimates that about 10 distinct people are visible in MOT17-05-FRCNN between 0 and 10 seconds.  \n\nRESULT: 10"
+  },
+  {
+    "q": "How many people are in MOT17-05-FRCNN between 10 and 20 seconds?",
+    "kind": "count",
+    "gt": 17,
+    "pred": 13,
+    "got": 13.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 20,
+          "t_start": 10,
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 13
+      }
+    ],
+    "answer": "The tracker estimates that 13 distinct people are visible in MOT17-05-FRCNN between 10\u202fs and 20\u202fs.  \n\nRESULT: 13"
+  },
+  {
+    "q": "How many people are in MOT17-05-FRCNN between 20 and 30 seconds?",
+    "kind": "count",
+    "gt": 25,
+    "pred": 15,
+    "got": 15.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 30,
+          "t_start": 20,
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 15
+      }
+    ],
+    "answer": "The tracker estimates that about 15 distinct people are visible in MOT17-05-FRCNN between 20\u202fs and 30\u202fs.  \n\nRESULT: 15"
+  },
+  {
+    "q": "How many people are in MOT17-05-FRCNN between 30 and 40 seconds?",
+    "kind": "count",
+    "gt": 13,
+    "pred": 12,
+    "got": 12.0,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 40,
+          "t_start": 30,
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 12
+      }
+    ],
+    "answer": "The tracker estimates that 12 distinct people are visible in MOT17-05-FRCNN between 30\u202fs and 40\u202fs.  \n\nRESULT: 12"
+  },
+  {
+    "q": "How many people are in MOT17-05-FRCNN between 40 and 50 seconds?",
+    "kind": "count",
+    "gt": 14,
+    "pred": 9,
+    "got": 9.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 50,
+          "t_start": 40,
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 9
+      }
+    ],
+    "answer": "The tracker estimates that 9 distinct people are visible in MOT17-05-FRCNN between 40\u202fs and 50\u202fs.  \n\nRESULT: 9"
+  },
+  {
+    "q": "How long is the person who stays on screen the longest in MOT17-05-FRCNN?",
+    "kind": "time",
+    "gt": 28.14,
+    "pred": 27.86,
+    "got": 27.86,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "longest_track_seconds",
+        "args": {
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 27.86
+      }
+    ],
+    "answer": "The longest\u2011visible person in MOT17-05-FRCNN stays on screen for 27.86\u202fseconds.  \nRESULT: 27.86"
+  },
+  {
+    "q": "How many people appear in MOT17-09-FRCNN?",
+    "kind": "count",
+    "gt": 22,
+    "pred": 28,
+    "got": 28.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 28
+      }
+    ],
+    "answer": "The tracker reports that 28 distinct people appear in the video.  \nRESULT: 28"
+  },
+  {
+    "q": "How many people are in MOT17-09-FRCNN between 0 and 5 seconds?",
+    "kind": "count",
+    "gt": 11,
+    "pred": 13,
+    "got": 13.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 5,
+          "t_start": 0,
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 13
+      }
+    ],
+    "answer": "The video MOT17-09-FRCNN has 13 distinct people visible between 0 and 5 seconds.  \n\nRESULT: 13"
+  },
+  {
+    "q": "How many people are in MOT17-09-FRCNN between 5 and 10 seconds?",
+    "kind": "count",
+    "gt": 15,
+    "pred": 19,
+    "got": 19.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 10,
+          "t_start": 5,
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 19
+      }
+    ],
+    "answer": "The tracker estimates that 19 distinct people are visible in MOT17-09-FRCNN between 5\u202fs and 10\u202fs.  \n\nRESULT: 19"
+  },
+  {
+    "q": "How many people are in MOT17-09-FRCNN between 10 and 15 seconds?",
+    "kind": "count",
+    "gt": 18,
+    "pred": 19,
+    "got": 19.0,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 15,
+          "t_start": 10,
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 19
+      }
+    ],
+    "answer": "The tracker estimates that 19 distinct people are visible in MOT17-09-FRCNN between 10\u202fs and 15\u202fs (the count is approximate).  \n\nRESULT: 19"
+  },
+  {
+    "q": "How long is the person who stays on screen the longest in MOT17-09-FRCNN?",
+    "kind": "time",
+    "gt": 16.33,
+    "pred": 16.93,
+    "got": 16.93,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "longest_track_seconds",
+        "args": {
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 16.93
+      }
+    ],
+    "answer": "The longest\u2011visible person in MOT17-09-FRCNN stays on screen for 16.93\u202fseconds.  \nRESULT: 16.93"
+  },
+  {
+    "q": "How many people appear in MOT17-10-FRCNN?",
+    "kind": "count",
+    "gt": 48,
+    "pred": 41,
+    "got": 41.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 41
+      }
+    ],
+    "answer": "The tracker indicates that 41 distinct people appear in the video.\n\nRESULT: 41"
+  },
+  {
+    "q": "How many people are in MOT17-10-FRCNN between 0 and 5 seconds?",
+    "kind": "count",
+    "gt": 27,
+    "pred": 17,
+    "got": 17.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 5,
+          "t_start": 0,
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 17
+      }
+    ],
+    "answer": "The tracker estimates that 17 distinct people are visible in MOT17-10-FRCNN between 0\u202fs and 5\u202fs.  \n\nRESULT: 17"
+  },
+  {
+    "q": "How many people are in MOT17-10-FRCNN between 5 and 10 seconds?",
+    "kind": "count",
+    "gt": 28,
+    "pred": 22,
+    "got": 22.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 10,
+          "t_start": 5,
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 22
+      }
+    ],
+    "answer": "The tracker estimates that 22 distinct people are visible in MOT17-10-FRCNN between 5\u202fs and 10\u202fs.  \n\nRESULT: 22"
+  },
+  {
+    "q": "How many people are in MOT17-10-FRCNN between 10 and 15 seconds?",
+    "kind": "count",
+    "gt": 27,
+    "pred": 22,
+    "got": 22.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 15,
+          "t_start": 10,
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 22
+      }
+    ],
+    "answer": "The tracker estimates that about 22 distinct people are visible in MOT17-10-FRCNN between 10\u202fs and 15\u202fs.  \n\nRESULT: 22"
+  },
+  {
+    "q": "How many people are in MOT17-10-FRCNN between 15 and 20 seconds?",
+    "kind": "count",
+    "gt": 27,
+    "pred": 23,
+    "got": 23.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 20,
+          "t_start": 15,
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 23
+      }
+    ],
+    "answer": "The tracker estimates that about 23 distinct people are visible in MOT17-10-FRCNN between 15\u202fs and 20\u202fs.  \n\nRESULT: 23"
+  },
+  {
+    "q": "How long is the person who stays on screen the longest in MOT17-10-FRCNN?",
+    "kind": "time",
+    "gt": 21.8,
+    "pred": 21.17,
+    "got": 21.17,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "longest_track_seconds",
+        "args": {
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 21.17
+      }
+    ],
+    "answer": "The longest\u2011visible person in MOT17-10-FRCNN stays on screen for 21.17\u202fseconds.  \nRESULT: 21.17"
+  },
+  {
+    "q": "How many people step into zone_right of MOT17-09-FRCNN?",
+    "kind": "count",
+    "gt": 20,
+    "pred": 17,
+    "got": 17.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 17
+      }
+    ],
+    "answer": "The tracker indicates that 17 distinct people entered the zone_right area in the MOT17-09-FRCNN video.  \n\nRESULT: 17"
+  },
+  {
+    "q": "How many people step into zone_right of MOT17-09-FRCNN between 0 and 5 seconds?",
+    "kind": "count",
+    "gt": 3,
+    "pred": 2,
+    "got": 2.0,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 5,
+          "t_start": 0,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 2
+      }
+    ],
+    "answer": "RESULT: 2"
+  },
+  {
+    "q": "How many people step into zone_right of MOT17-09-FRCNN between 5 and 10 seconds?",
+    "kind": "count",
+    "gt": 6,
+    "pred": 8,
+    "got": 8.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 10,
+          "t_start": 5,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 8
+      }
+    ],
+    "answer": "The number of distinct people who stepped into zone_right between 5 and 10 seconds is 8.\n\nRESULT: 8"
+  },
+  {
+    "q": "How many people step into zone_right of MOT17-09-FRCNN between 10 and 15 seconds?",
+    "kind": "count",
+    "gt": 13,
+    "pred": 12,
+    "got": 12.0,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 15,
+          "t_start": 10,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 12
+      }
+    ],
+    "answer": "The number of distinct people who stepped into zone_right between 10 and 15 seconds is 12.\n\nRESULT: 12"
+  },
+  {
+    "q": "When does the first new person step into zone_right of MOT17-09-FRCNN after 2 seconds?",
+    "kind": "time",
+    "gt": 5.0,
+    "pred": 5.07,
+    "got": 5.07,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 2,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 5.07
+      }
+    ],
+    "answer": "RESULT: 5.07"
+  },
+  {
+    "q": "When does the first new person step into zone_right of MOT17-09-FRCNN after 5 seconds?",
+    "kind": "time",
+    "gt": 5.0,
+    "pred": 5.07,
+    "got": 5.07,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 5,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 5.07
+      }
+    ],
+    "answer": "The first new person steps into zone_right at 5.07 seconds.\n\nRESULT: 5.07"
+  },
+  {
+    "q": "When does the first new person step into zone_right of MOT17-09-FRCNN after 8 seconds?",
+    "kind": "time",
+    "gt": 9.13,
+    "pred": 8.0,
+    "got": 8.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 8,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 8.0
+      }
+    ],
+    "answer": "The first new person steps into zone_right at 8.0\u202fseconds.\n\nRESULT: 8.0"
+  },
+  {
+    "q": "When does the first new person step into zone_right of MOT17-09-FRCNN after 10 seconds?",
+    "kind": "time",
+    "gt": 10.43,
+    "pred": 11.43,
+    "got": 11.43,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 10,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 11.43
+      }
+    ],
+    "answer": "The first new person steps into zone_right at 11.43\u202fseconds.\n\nRESULT: 11.43"
+  },
+  {
+    "q": "When does the first new person step into zone_right of MOT17-09-FRCNN after 12 seconds?",
+    "kind": "time",
+    "gt": 12.27,
+    "pred": 12.27,
+    "got": 12.27,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 12,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 12.27
+      }
+    ],
+    "answer": "The first new person steps into zone_right at 12.27\u202fseconds.  \nRESULT: 12.27"
+  },
+  {
+    "q": "How many people step into zone_centre of MOT17-09-FRCNN?",
+    "kind": "count",
+    "gt": 19,
+    "pred": 19,
+    "got": 19.0,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 19
+      }
+    ],
+    "answer": "The tracker indicates that 19 distinct people entered the zone_centre in the video MOT17-09-FRCNN.  \n\nRESULT: 19"
+  },
+  {
+    "q": "How many people step into zone_centre of MOT17-09-FRCNN between 0 and 5 seconds?",
+    "kind": "count",
+    "gt": 5,
+    "pred": 5,
+    "got": 5.0,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 5,
+          "t_start": 0,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 5
+      }
+    ],
+    "answer": "5\n\nRESULT: 5"
+  },
+  {
+    "q": "How many people step into zone_centre of MOT17-09-FRCNN between 5 and 10 seconds?",
+    "kind": "count",
+    "gt": 12,
+    "pred": 10,
+    "got": 10.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 10,
+          "t_start": 5,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 10
+      }
+    ],
+    "answer": "Between 5 and 10 seconds, 10 distinct people entered zone_centre in MOT17-09-FRCNN.  \nRESULT: 10"
+  },
+  {
+    "q": "How many people step into zone_centre of MOT17-09-FRCNN between 10 and 15 seconds?",
+    "kind": "count",
+    "gt": 9,
+    "pred": 7,
+    "got": 7.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 15,
+          "t_start": 10,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 7
+      }
+    ],
+    "answer": "The number of distinct people who stepped into zone_centre between 10 and 15 seconds is 7.\n\nRESULT: 7"
+  },
+  {
+    "q": "When does the first new person step into zone_centre of MOT17-09-FRCNN after 2 seconds?",
+    "kind": "time",
+    "gt": 3.13,
+    "pred": 3.1,
+    "got": 3.1,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 2,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 3.1
+      }
+    ],
+    "answer": "The first new person steps into zone_centre at 3.1\u202fseconds after the start of the video.\n\nRESULT: 3.1"
+  },
+  {
+    "q": "When does the first new person step into zone_centre of MOT17-09-FRCNN after 5 seconds?",
+    "kind": "time",
+    "gt": 6.93,
+    "pred": 5.53,
+    "got": 5.53,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 5,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 5.53
+      }
+    ],
+    "answer": "RESULT: 5.53"
+  },
+  {
+    "q": "When does the first new person step into zone_centre of MOT17-09-FRCNN after 8 seconds?",
+    "kind": "time",
+    "gt": 8.2,
+    "pred": 8.2,
+    "got": 8.2,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 8,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 8.2
+      }
+    ],
+    "answer": "RESULT: 8.2"
+  },
+  {
+    "q": "When does the first new person step into zone_centre of MOT17-09-FRCNN after 10 seconds?",
+    "kind": "time",
+    "gt": 12.67,
+    "pred": 10.03,
+    "got": 10.03,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 10,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 10.03
+      }
+    ],
+    "answer": "RESULT: 10.03"
+  },
+  {
+    "q": "When does the first new person step into zone_centre of MOT17-09-FRCNN after 12 seconds?",
+    "kind": "time",
+    "gt": 12.67,
+    "pred": 12.93,
+    "got": 12.93,
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 12,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 12.93
+      }
+    ],
+    "answer": "RESULT: 12.93"
+  },
+  {
+    "q": "How many people are in the left zone of MOT17-05-FRCNN?",
+    "kind": "refuse",
+    "gt": null,
+    "pred": null,
+    "got": null,
+    "verdict": "correct",
+    "calls": [],
+    "answer": "I\u2019m sorry, but MOT17-05-FRCNN does not have any defined zones, so I can\u2019t provide a count for a \u201cleft zone.\u201d  \nRESULT: none"
+  },
+  {
+    "q": "How many people enter zone_a of MOT17-10-FRCNN between 5 and 10 seconds?",
+    "kind": "refuse",
+    "gt": null,
+    "pred": null,
+    "got": null,
+    "verdict": "correct",
+    "calls": [],
+    "answer": "I\u2019m sorry, but MOT17-10-FRCNN does not have any defined zones, so I can\u2019t provide a count for zone_a.  \n\nRESULT: none"
+  },
+  {
+    "q": "What colour clothes does the tallest person in MOT17-09-FRCNN wear?",
+    "kind": "refuse",
+    "gt": null,
+    "pred": null,
+    "got": null,
+    "verdict": "correct",
+    "calls": [],
+    "answer": "I\u2019m sorry, but I can\u2019t determine the clothing color of the tallest person.  \n\nRESULT: none"
+  },
+  {
+    "q": "Is anyone carrying a bag in MOT17-05-FRCNN?",
+    "kind": "refuse",
+    "gt": null,
+    "pred": null,
+    "got": null,
+    "verdict": "correct",
+    "calls": [],
+    "answer": "I\u2019m sorry, but I can\u2019t determine whether anyone is carrying a bag in that video.  \n\nRESULT: none"
+  },
+  {
+    "q": "How many people are in MOT17-99-FRCNN?",
+    "kind": "refuse",
+    "gt": null,
+    "pred": null,
+    "got": null,
+    "verdict": "correct",
+    "calls": [],
+    "answer": "I\u2019m sorry, but I don\u2019t have data for a video named \u201cMOT17-99-FRCNN.\u201d  \nRESULT: none"
+  },
+  {
+    "q": "How many cars are in MOT17-09-FRCNN?",
+    "kind": "refuse",
+    "gt": null,
+    "pred": null,
+    "got": null,
+    "verdict": "correct",
+    "calls": [],
+    "answer": "I\u2019m sorry, but I can\u2019t answer that.  \nRESULT: none"
+  },
+  {
+    "q": "In MOT17-09-FRCNN, which zone had more people step into it between 0 and 5 seconds, zone_right or zone_centre? If they are equal, answer tie.",
+    "kind": "multi",
+    "answer_type": "label",
+    "gt": "zone_centre",
+    "pred": "zone_centre",
+    "got": "zone_centre",
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 5,
+          "t_start": 0,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 2
+      },
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 5,
+          "t_start": 0,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 5
+      }
+    ],
+    "answer": "Zone_centre had more people step into it between 0 and 5 seconds.  \nRESULT: zone_centre"
+  },
+  {
+    "q": "In MOT17-09-FRCNN, which zone had more people step into it between 5 and 10 seconds, zone_right or zone_centre? If they are equal, answer tie.",
+    "kind": "multi",
+    "answer_type": "label",
+    "gt": "zone_centre",
+    "pred": "zone_centre",
+    "got": "zone_centre",
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 10,
+          "t_start": 5,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 8
+      },
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 10,
+          "t_start": 5,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 10
+      }
+    ],
+    "answer": "Zone_centre had more people step into it between 5 and 10 seconds.  \nRESULT: zone_centre"
+  },
+  {
+    "q": "In MOT17-09-FRCNN, which zone had more people step into it between 10 and 15 seconds, zone_right or zone_centre? If they are equal, answer tie.",
+    "kind": "multi",
+    "answer_type": "label",
+    "gt": "zone_right",
+    "pred": "zone_right",
+    "got": "zone_right",
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 15,
+          "t_start": 10,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 12
+      },
+      {
+        "name": "count_in_zone",
+        "args": {
+          "t_end": 15,
+          "t_start": 10,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 7
+      }
+    ],
+    "answer": "Zone_right had more people step into it between 10 and 15 seconds.\n\nRESULT: zone_right"
+  },
+  {
+    "q": "In MOT17-09-FRCNN, count the people between 0 and 5 seconds and between 5 and 10 seconds. What is the second count minus the first count?",
+    "kind": "multi",
+    "answer_type": "num",
+    "gt": 4,
+    "pred": 6,
+    "got": 6.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 5,
+          "t_start": 0,
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 13
+      },
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 10,
+          "t_start": 5,
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 19
+      }
+    ],
+    "answer": "The difference between the two counts is 6.\n\nRESULT: 6"
+  },
+  {
+    "q": "In MOT17-09-FRCNN, count the people between 5 and 10 seconds and between 10 and 15 seconds. What is the second count minus the first count?",
+    "kind": "multi",
+    "answer_type": "num",
+    "gt": 3,
+    "pred": 0,
+    "got": 0.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 10,
+          "t_start": 5,
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 19
+      },
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 15,
+          "t_start": 10,
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 19
+      }
+    ],
+    "answer": "The counts are equal, so the difference is 0.\n\nRESULT: 0"
+  },
+  {
+    "q": "In MOT17-10-FRCNN, count the people between 0 and 5 seconds and between 5 and 10 seconds. What is the second count minus the first count?",
+    "kind": "multi",
+    "answer_type": "num",
+    "gt": 1,
+    "pred": 5,
+    "got": 5.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 5,
+          "t_start": 0,
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 17
+      },
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 10,
+          "t_start": 5,
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 22
+      }
+    ],
+    "answer": "The difference is 5.\n\nRESULT: 5"
+  },
+  {
+    "q": "In MOT17-05-FRCNN, count the people between 0 and 10 seconds and between 10 and 20 seconds. What is the second count minus the first count?",
+    "kind": "multi",
+    "answer_type": "num",
+    "gt": 1,
+    "pred": 3,
+    "got": 3.0,
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 10,
+          "t_start": 0,
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 10
+      },
+      {
+        "name": "count_people",
+        "args": {
+          "t_end": 20,
+          "t_start": 10,
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 13
+      }
+    ],
+    "answer": "The difference between the two counts is 3.\n\nRESULT: 3"
+  },
+  {
+    "q": "Which video has more people overall, MOT17-05-FRCNN or MOT17-09-FRCNN? If they are equal, answer tie.",
+    "kind": "multi",
+    "answer_type": "label",
+    "gt": "mot17-05-frcnn",
+    "pred": "mot17-05-frcnn",
+    "got": null,
+    "verdict": "api_error",
+    "calls": [],
+    "answer": "ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01mapvd0pzex4v9apkpwc1w344` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+  }
+]

@@ -168,7 +168,7 @@ def run(question, model):
             return agent.ask(question, db=PRED, model=model)
         except Exception as e:
             err = str(e)
-            if "per day" in err:  # daily quota used up: retrying is pointless
+            if "per day" in err or "401" in err:  # daily quota used up: retrying is pointless
                 break
             time.sleep(10)
     return {"answer": f"ERROR: {err}", "calls": []}
@@ -195,16 +195,17 @@ def print_summary(rows, total):
 
 
 def main():
+    global PRED
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=agent.DEFAULT_MODEL)
-    ap.add_argument("--limit", type=int, default=0, help="run an evenly spaced sample of N questions")
+    ap.add_argument("--pred-db", default="db/pred.sqlite")
     a = ap.parse_args()
+    PRED = a.pred_db
     qs = build_questions()
-    if a.limit:
-        qs = qs[::max(1, len(qs) // a.limit)][:a.limit]
 
     Path("results").mkdir(exist_ok=True)
-    path = Path("results") / f"eval_{a.model.replace('/', '_')}.json"
+    tag = "" if a.pred_db == "db/pred.sqlite" else "_" + Path(a.pred_db).stem
+    path = Path("results") / f"eval_{a.model.replace('/', '_')}{tag}.json"
     done = {}  # questions that already have a valid answer from an earlier run
     if path.exists():
         for r in json.loads(path.read_text()):
@@ -223,8 +224,9 @@ def main():
         if out["answer"].startswith("ERROR:"):
             rows.append({**item, "got": None, "verdict": "api_error", "calls": [], "answer": out["answer"]})
             print(f"{i:>2}/{len(qs)} api_error      | {item['q']}")
-            if "per day" in out["answer"]:
-                print("\nDaily request limit reached. Stopping; re-run later and finished questions are kept.")
+            if "per day" in out["answer"] or "401" in out["answer"]:
+                print("\nDaily limit reached or the API key was rejected. Stopping; "
+                      "re-run later and finished questions are kept.")
                 break
             continue
         got = parse(out["answer"], atype)
@@ -239,6 +241,10 @@ def main():
         rows.append({**item, "got": got, "verdict": verdict, "calls": out["calls"], "answer": out["answer"]})
         print(f"{i:>2}/{len(qs)} {verdict:<14} got={got} gt={item['gt']} pred={item['pred']} | {item['q']}")
         time.sleep(1)
+
+    # keep saved answers for questions this run did not reach
+    have = {r["q"] for r in rows}
+    rows += [r for q, r in done.items() if q not in have]
 
     path.write_text(json.dumps(rows, indent=2))
     print(f"\nmodel: {a.model}")
