@@ -993,9 +993,192 @@
     "answer_type": "label",
     "gt": "mot17-05-frcnn",
     "pred": "mot17-05-frcnn",
-    "got": null,
-    "verdict": "api_error",
-    "calls": [],
-    "answer": "ERROR: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01mapvd0pzex4v9apkpwc1w344` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    "got": "mot17-05-frcnn",
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 43
+      },
+      {
+        "name": "count_people",
+        "args": {
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 28
+      }
+    ],
+    "answer": "MOT17-05-FRCNN has more people overall.  \nRESULT: MOT17-05-FRCNN"
+  },
+  {
+    "q": "Which video has more people overall, MOT17-09-FRCNN or MOT17-10-FRCNN? If they are equal, answer tie.",
+    "kind": "multi",
+    "answer_type": "label",
+    "gt": "mot17-10-frcnn",
+    "pred": "mot17-10-frcnn",
+    "got": "mot17-10-frcnn",
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "count_people",
+        "args": {
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 28
+      },
+      {
+        "name": "count_people",
+        "args": {
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 41
+      }
+    ],
+    "answer": "MOT17-10-FRCNN has more people overall.  \nRESULT: MOT17-10-FRCNN"
+  },
+  {
+    "q": "Which video has the person who stays on screen the longest, MOT17-09-FRCNN or MOT17-10-FRCNN? If they are equal, answer tie.",
+    "kind": "multi",
+    "answer_type": "label",
+    "gt": "mot17-10-frcnn",
+    "pred": "mot17-10-frcnn",
+    "got": "mot17-10-frcnn",
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "longest_track_seconds",
+        "args": {
+          "video": "MOT17-09-FRCNN"
+        },
+        "result": 16.93
+      },
+      {
+        "name": "longest_track_seconds",
+        "args": {
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 21.17
+      }
+    ],
+    "answer": "MOT17-10-FRCNN has the person who stays on screen the longest.  \nRESULT: MOT17-10-FRCNN"
+  },
+  {
+    "q": "Which video has the person who stays on screen the longest, MOT17-05-FRCNN or MOT17-10-FRCNN? If they are equal, answer tie.",
+    "kind": "multi",
+    "answer_type": "label",
+    "gt": "mot17-05-frcnn",
+    "pred": "mot17-05-frcnn",
+    "got": "mot17-05-frcnn",
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "longest_track_seconds",
+        "args": {
+          "video": "MOT17-05-FRCNN"
+        },
+        "result": 27.86
+      },
+      {
+        "name": "longest_track_seconds",
+        "args": {
+          "video": "MOT17-10-FRCNN"
+        },
+        "result": 21.17
+      }
+    ],
+    "answer": "The person who stays on screen the longest is in **MOT17-05-FRCNN**.\n\nRESULT: MOT17-05-FRCNN"
+  },
+  {
+    "q": "In MOT17-09-FRCNN, after 2 seconds, which zone does a new person step into first, zone_right or zone_centre? If they step in at the same time, answer tie.",
+    "kind": "multi",
+    "answer_type": "label",
+    "gt": "zone_centre",
+    "pred": "zone_centre",
+    "got": "zone_centre",
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 2,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 5.07
+      },
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 2,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 3.1
+      }
+    ],
+    "answer": "The first new person after 2\u202fseconds steps into **zone_centre** before zone_right.\n\nRESULT: zone_centre"
+  },
+  {
+    "q": "In MOT17-09-FRCNN, after 5 seconds, which zone does a new person step into first, zone_right or zone_centre? If they step in at the same time, answer tie.",
+    "kind": "multi",
+    "answer_type": "label",
+    "gt": "zone_right",
+    "pred": "zone_right",
+    "got": "zone_right",
+    "verdict": "correct",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 5,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 5.07
+      },
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 5,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 5.53
+      }
+    ],
+    "answer": "The first new person steps into **zone_right** after 5 seconds.\n\nRESULT: zone_right"
+  },
+  {
+    "q": "In MOT17-09-FRCNN, after 10 seconds, which zone does a new person step into first, zone_right or zone_centre? If they step in at the same time, answer tie.",
+    "kind": "multi",
+    "answer_type": "label",
+    "gt": "zone_right",
+    "pred": "zone_centre",
+    "got": "zone_centre",
+    "verdict": "tracker_error",
+    "calls": [
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 10,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_right"
+        },
+        "result": 11.43
+      },
+      {
+        "name": "first_entry_time",
+        "args": {
+          "after_seconds": 10,
+          "video": "MOT17-09-FRCNN",
+          "zone": "zone_centre"
+        },
+        "result": 10.03
+      }
+    ],
+    "answer": "The first new person after 10\u202fseconds steps into **zone_centre** before zone_right.\n\nRESULT: zone_centre"
   }
 ]

@@ -1,56 +1,109 @@
-# video-search-agent
+# Video search agent
 
+An LLM answers natural-language questions about pedestrian videos by calling tools over a database of tracked people. The evaluation separates **tracker errors** (the database was wrong) from **agent errors** (the LLM misused correct data), so a wrong answer can be traced to its cause.
 
-An agent that answers questions about video by querying a database of object tracks. The agent never sees pixels, so its answers are only as good as the tracks. This project measures that dependence.
+**Main finding:** on 56 questions, the agent made **zero agent errors** with both `gpt-oss-120b` and `gpt-oss-20b`. Every wrong answer came from the tracker. The best the agent could do on the raw tracks was 22 of 50 answerable questions, and it reached that ceiling.
 
-Status: version 1 in progress. The tracking comparison is finished. The track database, the agent and the question set are next.
+## How it works
 
-## Setup
+```
+MOT17 video -> YOLOv8n + BoT-SORT -> SQLite (tracks) -> tools -> LLM agent -> answer
+```
 
-Detector: YOLOv8n (COCO weights, pedestrians only, confidence threshold 0.1). Trackers: ByteTrack and BoT-SORT with default Ultralytics settings. Data: MOT17 training sequences 05, 09 and 10 (FRCNN variant, images only). Each result below is a single run. Evaluation uses py-motmetrics with a simplified protocol that does not ignore detections matched to distractor annotations, so the numbers are not comparable to official MOT17 benchmark results.
+- `src/detect_track.py` runs the detector and tracker, `src/index.py` loads the tracks into SQLite.
+- `src/tools.py` has four tools: `count_people`, `count_in_zone`, `first_entry_time`, `longest_track_seconds`. Tracks shorter than 2 s are ignored. Zone membership uses the foot point of each box. Zones exist only for MOT17-09, the static-camera sequence.
+- `src/agent.py` lets the model call tools (Groq, default `openai/gpt-oss-120b`, up to 6 steps). It refuses questions the tools cannot answer, such as clothing colour.
+- `src/api.py` is a FastAPI service, `src/app.py` a Streamlit demo (bring your own Groq key, plus saved answers), and a Dockerfile and CI workflow (pytest, docker build and smoke test, no LLM key needed).
 
-## Tracking comparison at inference size 640
+Videos used: MOT17-05 (14 fps, 59.8 s, moving camera), MOT17-09 (30 fps, 17.5 s, static), MOT17-10 (30 fps, 21.8 s).
 
-| Sequence | Tracker | IDF1 | MOTA | ID switches | Misses | False positives | Recall |
-|---|---|---|---|---|---|---|---|
-| 05 | ByteTrack | 56.8 | 46.9 | 87 | 2790 | 794 | 59.7 |
-| 05 | BoT-SORT | 60.7 | 49.4 | 62 | 2601 | 835 | 62.4 |
-| 09 | ByteTrack | 52.1 | 45.5 | 55 | 1748 | 1101 | 67.2 |
-| 09 | BoT-SORT | 48.3 | 46.8 | 53 | 1689 | 1092 | 68.3 |
-| 10 | ByteTrack | 36.6 | 31.8 | 96 | 7755 | 905 | 39.6 |
-| 10 | BoT-SORT | 41.0 | 34.0 | 48 | 7443 | 989 | 42.0 |
+## Evaluation design
 
-Findings:
-- BoT-SORT produced 31% fewer ID switches in total (163 against 238) and higher MOTA on all three sequences. Its IDF1 advantage appears on sequences 05 and 10 and not on 09.
-- Missed detections account for roughly 60 to 89% of all errors on every sequence. ID switches account for 1 to 2%. At this setting, detector recall is the main limit.
+- 56 questions: 36 single-step (counts and times over windows), 14 multi-step (comparisons and differences that combine tool calls), 6 that cannot be answered and must be refused.
+- Correct answers are computed from the ground-truth tracks with the same tools. Numbers are correct within +/-1 person or +/-1 s, labels must match exactly.
+- Each wrong answer is classed `tracker_error` if the agent's answer matches what the tools return on the predicted tracks, otherwise `agent_error`.
+- **Ceiling** is the number of questions a perfect agent would get right on that database.
+- Answers that failed because of API limits are recorded as `api_error`, excluded from scoring, and rerun later.
 
-## Effect of image size and model size
+## Results
 
-The HD sequences (09 and 10) were rerun at inference size 1280 instead of 640. Sequence 05 is 640 by 480, so it was not rerun.
+Both models, all 56 questions answered and scored.
 
-| Sequence | Tracker | Image size | IDF1 | MOTA | ID switches | Recall |
-|---|---|---|---|---|---|---|
-| 09 | ByteTrack | 640 | 52.1 | 45.5 | 55 | 67.2 |
-| 09 | ByteTrack | 1280 | 51.5 | 41.9 | 43 | 71.3 |
-| 09 | BoT-SORT | 640 | 48.3 | 46.8 | 53 | 68.3 |
-| 09 | BoT-SORT | 1280 | 48.2 | 43.0 | 45 | 72.0 |
-| 10 | ByteTrack | 640 | 36.6 | 31.8 | 96 | 39.6 |
-| 10 | ByteTrack | 1280 | 44.1 | 43.0 | 174 | 55.6 |
-| 10 | BoT-SORT | 640 | 41.0 | 34.0 | 48 | 42.0 |
-| 10 | BoT-SORT | 1280 | 51.8 | 46.9 | 76 | 60.4 |
+| Tracks | Single-step (36) | Multi-step (14) | Refusals (6) | Agent errors |
+|---|---|---|---|---|
+| Raw | 15 correct (42%) | 7 correct (50%) | 6 of 6 | 0 |
+| Stitched | 16 correct (44%) | 9 correct (64%) | 6 of 6 | 0 |
 
-On sequence 05 only, replacing YOLOv8n with YOLOv8m (BoT-SORT) raised recall from 62.4 to 66.5 and IDF1 from 60.7 to 63.6. It also added 277 false positives, so MOTA stayed at about 49.5.
+- `gpt-oss-120b` and `gpt-oss-20b` scored identically on every question, on both databases. In every row, correct equals ceiling. **This test cannot tell the two models apart**: every question needs one tool or a simple combination, and the tool output decides the answer.
+- The tracker is the bottleneck. On the raw tracks, 28 of 50 answerable questions are wrong because the database is wrong.
 
-Findings:
-- Higher resolution helped most on sequence 10, where recall rose by 16 to 18 points. It did little on sequence 09, where false positives increased and MOTA fell.
-- Better recall came with more ID switches, especially for ByteTrack on sequence 10 (96 to 174).
-- BoT-SORT outperformed ByteTrack on the two moving camera sequences (05 and 10) and was about equal on the static one (09), at both image sizes. This is consistent with the camera motion compensation in BoT-SORT, but each result is a single run on three sequences, so it is suggestive, not conclusive.
+### Why the tracker is wrong
+
+Tracking quality on the three sequences, using py-motmetrics (a simplified evaluation, not comparable to official TrackEval numbers):
+
+| Sequence | Distinct tracks, predicted vs ground truth | IDF1 raw | ID switches raw |
+|---|---|---|---|
+| MOT17-05 | 154 vs 133 | 60.7 | 62 |
+| MOT17-09 | 89 vs 26 | 48.2 | 45 |
+| MOT17-10 | 134 vs 57 | 51.8 | 76 |
+
+- On 05 and 10 the detector misses about 40% of people, so counts come out too low and the longest visible person is cut short.
+- On 09 the tracker breaks people into many IDs, so counts come out too high.
+- The same small detector (YOLOv8n) is used throughout. A larger one would help, and is not tested here.
+
+### Track stitching
+
+A greedy post-processing step (`src/stitch.py`) links track fragments by time gap, distance and box-height ratio. Setting A (gap 1 s, distance 0.75 box heights) was chosen by best average IDF1 on the three sequences, with the rule fixed before looking at question results.
+
+| | IDF1 raw | IDF1 stitched | ID switches raw | ID switches stitched |
+|---|---|---|---|---|
+| MOT17-05 | 60.7 | 56.7 | 62 | 52 |
+| MOT17-09 | 48.2 | 47.7 | 45 | 36 |
+| MOT17-10 | 51.8 | 57.9 | 76 | 61 |
+| MOT17-04 (held out) | 55.1 | 57.7 | 129 | 105 |
+
+Effect on question answers (120b and 20b behave the same): **5 questions gained, 2 lost**, 22 to 25 correct out of 50.
+
+- Gained: three duration questions (longest visible person) and two on MOT17-09, the sequence with the worst fragmentation.
+- Lost: two counts (MOT17-10 whole-video 48 to 41 against a truth of 48, and MOT17-09 first 5 s 11 to 13 against 11). The raw 48 on MOT17-10 was only right because two errors cancelled.
+- Among questions wrong both before and after, the stitched answer moved **further from the truth 12 times and closer 6 times**. Stitching repairs fragmentation but cannot recover people the detector missed, and it lowers counts that were already too low.
+
+Honest reading: stitching helps continuity-dependent questions and hurts counts where the detector undercounts. The net gain of 3 questions in 50 is too small to call significant. The default database stays the raw tracks.
+
+## Limitations
+
+- Three sequences for questions, one extra held-out sequence (MOT17-04) checked for tracking metrics only. Setting A was chosen on the same sequences the questions come from.
+- 56 questions written by one person, mostly single-tool. They do not separate model quality.
+- Zone questions exist for one sequence only.
+- Simplified tracking metrics, not official TrackEval.
+- Groq's free tier allows 100 requests per day per model, which shaped how the evaluation was run (resumable results files).
 
 ## Run it
 
-    python src/detect_track.py --seq <path to a MOT17 sequence> --tracker botsort --imgsz 1280
-    python eval/tracking_metrics.py --gt-root <path to MOT17 train> --pred-dir outputs/botsort
+```powershell
+python -m venv .venv ; .venv\Scripts\activate
+pip install -r requirements-app.txt
+$env:GROQ_API_KEY = "your-key"          # type it yourself, never commit it
 
-## Licences
+python src/agent.py "How many people appear in MOT17-09-FRCNN?"
+python -m uvicorn api:app --app-dir src --port 8000   # API: /health /videos /ask
+python -m streamlit run src/app.py                    # demo
+python -m pytest -q                                   # tests
+```
 
-MOT17 is licensed for non-commercial research use. Ultralytics YOLO is licensed under AGPL-3.0.
+Reproduce the evaluation (needs MOT17 train data):
+
+```powershell
+python eval/run_eval.py                                   # raw tracks, default model
+python eval/run_eval.py --pred-db db/stitch_a.sqlite      # stitched tracks
+python eval/run_eval.py --model openai/gpt-oss-20b
+python eval/summarise.py                                  # prints all result files
+python eval/compare.py                                    # raw vs stitched, per question
+python eval/ceiling.py --pred-db db/pred.sqlite           # ceiling, no API calls
+```
+
+Docker: `docker build -t video-search-agent .` then `docker run -p 8000:8000 -e GROQ_API_KEY=... video-search-agent`.
+
+## Licence and data
+
+Code is released under AGPL-3.0, because it uses Ultralytics (AGPL-3.0). The MOT17 dataset is licensed for non-commercial research use and is not included. Only the predicted-track database `db/pred.sqlite` is shipped.
